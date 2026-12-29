@@ -1,3 +1,9 @@
-.vscode/
+# Compilation
+build/
 *.exe
 *.o
+*.dll
+
+# Éditeurs
+.vscode/
+.idea/

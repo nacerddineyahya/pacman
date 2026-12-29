@@ -4,34 +4,34 @@
 
 
 const unsigned char pacman_png[] = {
-#embed "output/assets/pacman.png"
+#embed "../../assets/pacman.png"
 };
 const unsigned char ghost_0_png[] = {
-#embed "output/assets/ghost_0.png"
+#embed "../../assets/ghost_0.png"
 };
 const unsigned char ghost_1_png[] = {
-#embed "output/assets/ghost_1.png"
+#embed "../../assets/ghost_1.png"
 };
 const unsigned char ghost_2_png[] = {
-#embed "output/assets/ghost_2.png"
+#embed "../../assets/ghost_2.png"
 };
 const unsigned char ghost_3_png[] = {
-#embed "output/assets/ghost_3.png"
+#embed "../../assets/ghost_3.png"
 };
 const unsigned char ghost_blue_png[] = {
-#embed "output/assets/ghost_blue.png"
+#embed "../../assets/ghost_blue.png"
 };
 const unsigned char wall_png[] = {
-#embed "output/assets/wall.png"
+#embed "../../assets/wall.png"
 };
 const unsigned char pellet_png[] = {
-#embed "output/assets/pellet.png"
+#embed "../../assets/pellet.png"
 };
 const unsigned char power_png[] = {
-#embed "output/assets/power.png"
+#embed "../../assets/power.png"
 };
 const unsigned char door_png[] = {
-#embed "output/assets/door.png"
+#embed "../../assets/door.png"
 };
 
 const size_t pacman_png_size = sizeof(pacman_png);
