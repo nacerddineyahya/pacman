@@ -6,6 +6,9 @@
 const unsigned char pacman_png[] = {
 #embed "../../assets/pacman.png"
 };
+const unsigned char pacman_closed_png[] = {
+#embed "../../assets/pacman_closed.png"
+};
 const unsigned char ghost_0_png[] = {
 #embed "../../assets/ghost_0.png"
 };
@@ -35,6 +38,7 @@ const unsigned char door_png[] = {
 };
 
 const size_t pacman_png_size = sizeof(pacman_png);
+const size_t pacman_closed_png_size = sizeof(pacman_closed_png);
 const size_t ghost_0_png_size = sizeof(ghost_0_png);
 const size_t ghost_1_png_size = sizeof(ghost_1_png);
 const size_t ghost_2_png_size = sizeof(ghost_2_png);

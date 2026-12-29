@@ -50,6 +50,9 @@ void make_map(void)
     /* Un bonus de puissance dans chaque coin. */
     map[1][1] = map[1][W - 2] = map[H - 2][1] = map[H - 2][W - 2] = 'o';
 
+    /* Pac-Man commence sur une case vide. */
+    map[START_Y][BOX_X] = ' ';
+
     /* Compter le nombre de pastilles à manger. */
     pellets = 0;
     for (int y = 0; y < H; y++)
@@ -65,7 +68,8 @@ void draw_map(void)
             if (map[y][x] == '#') draw_tile(wall_img, x, y, TILE, 30, 40, 180);
             if (map[y][x] == '-') draw_tile(door_img, x, y, 18, 255, 150, 200);
             if (map[y][x] == '.') draw_tile(pellet_img, x, y, 4, 255, 255, 255);
-            if (map[y][x] == 'o') draw_tile(power_img, x, y, 14, 255, 255, 255);
+            if (map[y][x] == 'o' && (SDL_GetTicks() / 200) % 4 != 0)     /* Il clignote */
+                draw_tile(power_img, x, y, 14, 255, 255, 255);
         }
     }
 }

@@ -8,15 +8,16 @@
 
 typedef struct {
     Pos pos;
+    Pos old;        /* La case qu'il vient de quitter */
     int dir;
     int wait;
 } Ghost;
 extern Ghost ghost[4];
 
 extern int ghost_count;
+extern int ghost_points;
 extern int corner_time;
 extern Uint64 start_time;
-extern int score;
 extern int target_x, target_y;
 extern int dist[H][W];
 
@@ -26,6 +27,7 @@ void set_target(int x, int y);
 void choose_target(int i);
 bool in_box(int i);
 void move_ghost(int i);
+void move_all_ghosts(int delay);
 bool ghost_touch(void);
 void draw_ghosts(void);
 

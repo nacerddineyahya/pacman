@@ -5,37 +5,55 @@
 </p>
 
 <p align="center">
-  <img src="docs/capture.png" alt="Une partie en cours en mode difficile" width="480">
+  <a href="https://github.com/nacerddineyahya/pacman/releases/latest/download/Pacman-Windows.zip"><strong>Télécharger pour Windows</strong></a>
 </p>
+
+<p align="center">
+  <img src="docs/menu.png" alt="Le menu du jeu" width="380">
+  <img src="docs/capture.png" alt="Une partie en cours" width="380">
+</p>
+
+## Jouer
+
+1. Téléchargez [Pacman-Windows.zip](https://github.com/nacerddineyahya/pacman/releases/latest/download/Pacman-Windows.zip) et extrayez-le.
+2. Lancez `pacman.exe`. Il n'y a rien à installer.
+
+Windows peut afficher un avertissement, car le programme n'est pas signé : cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
 
 ## Fonctionnalités
 
-- **Labyrinthe aléatoire** : une nouvelle carte est générée à chaque partie, sans zone fermée.
+- **Labyrinthe aléatoire** : une nouvelle carte est générée à chaque niveau, sans zone fermée.
 - **Quatre fantômes** qui ont chacun leur façon de poursuivre Pac-Man.
-- **Deux niveaux de difficulté.**
+- **Des niveaux de plus en plus difficiles** : les fantômes accélèrent et le bonus de puissance dure moins longtemps.
 - **Bonus de puissance** : pendant quelques secondes, les fantômes ralentissent, se déplacent au hasard et peuvent être mangés.
+- **Cerises** qui apparaissent deux fois par niveau.
+- **Meilleurs scores** enregistrés pour chaque difficulté.
+- **Sons calculés par le programme**, sans fichier audio.
 - **Images intégrées à l'exécutable** : le jeu n'a pas besoin du dossier `assets` pour fonctionner.
 
 ## Commandes
 
 | Touche | Action |
 | --- | --- |
-| `1` | Lancer une partie facile |
-| `2` | Lancer une partie difficile |
-| Flèches | Diriger Pac-Man |
-| `Échap` | Revenir au menu |
+| `Entrée`, `1` ou `2` | Lancer une partie |
+| Flèches ou `ZQSD` | Diriger Pac-Man |
+| `P` ou `Espace` | Mettre en pause |
+| `M` | Couper ou remettre le son |
+| `F11` | Plein écran |
+| `Échap` | Revenir au menu, ou quitter depuis le menu |
 
 ## Règles
 
-Mangez toutes les pastilles sans vous faire attraper.
+Mangez toutes les pastilles pour passer au niveau suivant. Vous avez trois vies.
 
 | Élément | Points |
 | --- | --- |
 | Pastille | 10 |
 | Bonus de puissance | 50 |
-| Fantôme mangé | 200 |
+| Cerise | 100 × niveau |
+| Fantômes mangés avec le même bonus | 200, 400, 800, puis 1600 |
 
-| | Facile | Difficile |
+| Au niveau 1 | Facile | Difficile |
 | --- | --- | --- |
 | Fantômes | 3 | 4 |
 | Délai entre deux déplacements des fantômes | 270 ms | 230 ms |
@@ -74,21 +92,21 @@ cmake --build build
 ./build/pacman.exe
 ```
 
-`SDL3.dll` est copié automatiquement à côté de l'exécutable.
+`SDL3.dll` est copié automatiquement à côté de l'exécutable. Pour obtenir un exécutable qui fonctionne seul, ajoutez `-DPACMAN_STATIC=ON` à la première commande `cmake`.
 
 ## Structure du projet
 
 ```text
 pacman/
 ├── assets/          Images du jeu
-├── docs/            Capture d'écran du README
+├── docs/            Captures d'écran et textes de la version à télécharger
 ├── include/         Fichiers d'en-tête
 ├── src/
-│   ├── core/        Boucle principale, clavier et images intégrées
+│   ├── core/        Boucle principale, clavier, sons, scores et images intégrées
 │   ├── ghost/       Déplacement et comportement des fantômes
-│   ├── map/         Génération et affichage du labyrinthe
+│   ├── map/         Labyrinthe et cerises
 │   ├── menu/        Menu, chargement des images et affichage
-│   └── player/      Pac-Man, score et bonus de puissance
+│   └── player/      Déplacement et affichage de Pac-Man
 └── CMakeLists.txt   Configuration de la compilation
 ```
 

@@ -4,6 +4,8 @@
 #include <stdbool.h>
 #include "menu.h"
 
+#define START_Y (BOX_Y + 4)     /* Ligne de départ de Pac-Man */
+
 extern char map[H][W];
 extern int pellets;
 

@@ -4,6 +4,7 @@
 #include <stddef.h>
 
 extern const unsigned char pacman_png[];
+extern const unsigned char pacman_closed_png[];
 extern const unsigned char ghost_0_png[];
 extern const unsigned char ghost_1_png[];
 extern const unsigned char ghost_2_png[];
@@ -15,6 +16,7 @@ extern const unsigned char power_png[];
 extern const unsigned char door_png[];
 
 extern const size_t pacman_png_size;
+extern const size_t pacman_closed_png_size;
 extern const size_t ghost_0_png_size;
 extern const size_t ghost_1_png_size;
 extern const size_t ghost_2_png_size;

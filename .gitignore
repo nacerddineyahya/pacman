@@ -1,5 +1,6 @@
 # Compilation
 build/
+build-*/
 *.exe
 *.o
 *.dll

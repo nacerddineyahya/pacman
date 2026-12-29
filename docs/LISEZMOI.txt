@@ -1,0 +1,12 @@
+PAC-MAN
+
+Double-cliquez sur pacman.exe pour jouer. Il n'y a rien à installer.
+
+Entrée ............ jouer
+Flèches ou ZQSD ... bouger
+P ou Espace ....... pause
+M ................. couper ou remettre le son
+F11 ............... plein écran
+Échap ............. menu, ou quitter depuis le menu
+
+Code source : https://github.com/nacerddineyahya/pacman

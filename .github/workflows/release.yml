@@ -1,0 +1,67 @@
+# Compile le jeu à chaque modification.
+# Quand un tag comme v1.0.0 est envoyé, publie aussi la version à télécharger.
+name: Compilation
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-sdl3
+
+      - name: Compiler
+        run: |
+          cmake -S . -B build -G Ninja -DPACMAN_STATIC=ON
+          cmake --build build
+
+      - name: Vérifier que le jeu démarre
+        env:
+          SDL_VIDEO_DRIVER: dummy
+          SDL_AUDIO_DRIVER: dummy
+        run: |
+          # Le jeu doit encore tourner au bout de 5 secondes (code 124).
+          code=0
+          timeout 5 ./build/pacman.exe || code=$?
+          test "$code" -eq 124
+
+      - name: Préparer le zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory Pacman | Out-Null
+          Copy-Item build/pacman.exe, docs/LISEZMOI.txt Pacman
+          Compress-Archive Pacman Pacman-Windows.zip
+
+      - name: Publier la version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Si la version existe déjà, remplace seulement le zip.
+          gh release view $env:GITHUB_REF_NAME | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:GITHUB_REF_NAME Pacman-Windows.zip --clobber
+          } else {
+            gh release create $env:GITHUB_REF_NAME Pacman-Windows.zip --title "Pac-Man $env:GITHUB_REF_NAME" --notes-file docs/NOTES.md
+          }
